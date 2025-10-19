@@ -1,6 +1,7 @@
 import Header from '@/app/components/header';
 import NetworkCalculator from '@/app/components/network-calculator';
 import LearningTool from '@/app/components/learning-tool';
+import BinaryDecimalConverter from './components/binary-decimal-converter';
 
 export default function Home() {
   return (
@@ -8,8 +9,9 @@ export default function Home() {
       <Header />
       <main className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 space-y-8">
             <NetworkCalculator />
+            <BinaryDecimalConverter />
           </div>
           <div className="lg:col-span-2">
             <LearningTool />

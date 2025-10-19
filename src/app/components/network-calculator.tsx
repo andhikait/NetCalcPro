@@ -7,13 +7,33 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { calculateSubnet } from '@/lib/ip-utils';
 import { Separator } from '@/components/ui/separator';
-import { Network, Binary, CheckCircle2, AlertCircle, Server, Users, Laptop, Globe, Route } from 'lucide-react';
+import { Network, Binary, CheckCircle2, AlertCircle, Server, Users, Laptop, Globe, Route, HelpCircle } from 'lucide-react';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+  } from "@/components/ui/tooltip"
 
-const ResultRow = ({ label, value, icon }: { label: string, value: string | number, icon: React.ReactNode }) => (
+const ResultRow = ({ label, value, icon, tooltip }: { label: string, value: string | number, icon: React.ReactNode, tooltip?: string }) => (
     <div className="flex items-center justify-between py-3">
         <div className="flex items-center gap-3">
             {icon}
-            <p className="text-sm text-muted-foreground">{label}</p>
+            <div className='flex items-center gap-1'>
+                <p className="text-sm text-muted-foreground">{label}</p>
+                {tooltip && (
+                <TooltipProvider delayDuration={100}>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <HelpCircle className="w-3.5 h-3.5 text-muted-foreground/50 cursor-help" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p className="max-w-xs">{tooltip}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
+                )}
+            </div>
         </div>
         <p className="font-mono text-sm font-medium text-accent">{value}</p>
     </div>
@@ -79,15 +99,15 @@ const NetworkCalculator = () => {
                         {networkInfo.isValid ? <CheckCircle2 className="h-6 w-6 text-primary"/> : <AlertCircle className="h-6 w-6 text-destructive"/>}
                     </CardHeader>
                     <CardContent>
-                        <ResultRow label="IP Class" value={networkInfo.ipClass} icon={<Globe className="w-4 h-4 text-accent/70" />} />
+                        <ResultRow label="IP Class" value={networkInfo.ipClass} icon={<Globe className="w-4 h-4 text-accent/70" />} tooltip="The class of the IP address (A, B, C, etc.), which determines the default network and host portions." />
                         <Separator />
-                        <ResultRow label="Network Address" value={networkInfo.networkAddress} icon={<Network className="w-4 h-4 text-accent/70" />} />
+                        <ResultRow label="Network Address" value={networkInfo.networkAddress} icon={<Network className="w-4 h-4 text-accent/70" />} tooltip="The first IP address in a subnet, used to identify the network itself." />
                         <Separator />
-                        <ResultRow label="Broadcast Address" value={networkInfo.broadcastAddress} icon={<Route className="w-4 h-4 text-accent/70" />} />
+                        <ResultRow label="Broadcast Address" value={networkInfo.broadcastAddress} icon={<Route className="w-4 h-4 text-accent/70" />} tooltip="The last IP address in a subnet, used to send a message to all devices on the network." />
                         <Separator />
-                        <ResultRow label="First Usable Host" value={networkInfo.firstUsableHost} icon={<Laptop className="w-4 h-4 text-accent/70" />} />
+                        <ResultRow label="First Usable Host" value={networkInfo.firstUsableHost} icon={<Laptop className="w-4 h-4 text-accent/70" />} tooltip="The first IP address in the subnet that can be assigned to a device." />
                         <Separator />
-                        <ResultRow label="Last Usable Host" value={networkInfo.lastUsableHost} icon={<Laptop className="w-4 h-4 text-accent/70" />} />
+                        <ResultRow label="Last Usable Host" value={networkInfo.lastUsableHost} icon={<Laptop className="w-4 h-4 text-accent/70" />} tooltip="The last IP address in the subnet that can be assigned to a device." />
                     </CardContent>
                 </Card>
 
@@ -96,9 +116,9 @@ const NetworkCalculator = () => {
                         <CardTitle>Host Information</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <ResultRow label="Total Hosts" value={networkInfo.totalHosts.toLocaleString()} icon={<Server className="w-4 h-4 text-accent/70" />} />
+                        <ResultRow label="Total Hosts" value={networkInfo.totalHosts.toLocaleString()} icon={<Server className="w-4 h-4 text-accent/70" />} tooltip="The total number of IP addresses in the subnet, including the network and broadcast addresses." />
                         <Separator />
-                        <ResultRow label="Usable Hosts" value={networkInfo.usableHosts.toLocaleString()} icon={<Users className="w-4 h-4 text-accent/70" />} />
+                        <ResultRow label="Usable Hosts" value={networkInfo.usableHosts.toLocaleString()} icon={<Users className="w-4 h-4 text-accent/70" />} tooltip="The number of IP addresses available to be assigned to devices. This is the total number of hosts minus two (for the network and broadcast addresses)." />
                     </CardContent>
                 </Card>
 
