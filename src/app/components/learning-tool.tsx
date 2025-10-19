@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { explainNetworkConcept, ExplainNetworkConceptOutput } from '@/ai/flows/explain-network-concept';
 import { BrainCircuit, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { Skeleton } from '../ui/skeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function LearningTool() {
     const [concept, setConcept] = useState('');
